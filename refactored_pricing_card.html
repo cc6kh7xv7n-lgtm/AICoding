@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refactored Pricing Card</title>
+    <style>
+        .pricing {
+            width: 300px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div id="pricing-container"></div>
+
+    <script>
+        // Reusable Pricing Card Component
+        function createPricingCard(title, price, features, buttonText = 'Start Trial') {
+            const card = document.createElement('div');
+            card.className = 'pricing';
+
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'title';
+            titleElement.textContent = title;
+
+            const priceElement = document.createElement('p');
+            priceElement.className = 'price';
+            priceElement.textContent = price;
+
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'features';
+
+            features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.textContent = buttonText;
+            button.addEventListener('click', () => {
+                alert(`Starting trial for ${title}!`);
+            });
+
+            card.appendChild(titleElement);
+            card.appendChild(priceElement);
+            card.appendChild(featuresList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Usage examples
+        const container = document.getElementById('pricing-container');
+
+        const basicPlan = createPricingCard(
+            'Basic Plan',
+            '$9.99 /month',
+            ['1 GB Storage', 'Basic Support', 'All Core Features']
+        );
+
+        const proPlan = createPricingCard(
+            'Pro Plan',
+            '$19.99 /month',
+            ['10 GB Storage', 'Priority Support', 'All Core Features', 'Advanced Analytics'],
+            'Upgrade Now'
+        );
+
+        container.appendChild(basicPlan);
+        container.appendChild(proPlan);
+    </script>
+</body>
+</html>
